@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shyam Jaiswal — Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0b0f1a;--bg2:#111827;--bg3:#1a2235;--card:#141c2e;--border:#1e2d45;--border2:#2a3f5f;
+  --text:#e8edf5;--muted:#8fa3bc;--teal:#0fd4b8;--teal-dim:#0db8a0;--blue:#4a9eff;
+  --purple:#8b7cf8;--gold:#f5a623;--green:#3dd68c;
+  --mono:'JetBrains Mono',monospace;--sans:'Inter',sans-serif;--radius:10px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+p,li,span,div{color:inherit}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(11,15,26,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-brand{font-family:var(--mono);font-size:14px;color:var(--teal);font-weight:500}
+.nav-brand span{color:var(--muted)}
+.nav-links{display:flex;gap:1.75rem}
+.nav-links a{font-size:13px;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{font-size:13px;font-weight:500;padding:6px 16px;border:1px solid var(--teal);color:var(--teal);border-radius:6px;transition:all .2s;background:transparent;cursor:pointer;text-decoration:none}
+.nav-cta:hover{background:var(--teal);color:#0b0f1a}
+
+.hero{min-height:88vh;display:flex;align-items:center;padding:5rem 2rem 4rem;max-width:1100px;margin:0 auto;gap:4rem}
+.hero-left{flex:1;min-width:0}
+.hero-eyebrow{font-family:var(--mono);font-size:13px;color:var(--teal);letter-spacing:.08em;margin-bottom:1.25rem;display:flex;align-items:center;gap:.5rem}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--teal)}
+.hero-name{font-size:clamp(2.4rem,5.5vw,4.2rem);font-weight:600;line-height:1.05;letter-spacing:-.02em;margin-bottom:.5rem;color:var(--text)}
+.hero-name .accent{color:var(--teal)}
+.hero-role{font-size:1.05rem;color:var(--muted);margin-bottom:1.75rem;font-weight:400;line-height:1.6}
+.hero-role strong{color:var(--text);font-weight:500}
+.hero-bio{font-size:.93rem;color:var(--muted);max-width:500px;line-height:1.8;margin-bottom:2.25rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{padding:10px 24px;background:var(--teal);color:#0b0f1a;border-radius:var(--radius);font-weight:600;font-size:.9rem;transition:all .2s;border:none;cursor:pointer;font-family:var(--sans)}
+.btn-primary:hover{background:#14f0d0;transform:translateY(-1px)}
+.btn-secondary{padding:10px 24px;border:1px solid var(--border2);color:var(--text);border-radius:var(--radius);font-size:.9rem;transition:all .2s;background:transparent;cursor:pointer;font-family:var(--sans)}
+.btn-secondary:hover{border-color:var(--teal);color:var(--teal)}
+.hero-stats{display:flex;gap:2.5rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap}
+.stat-val{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--text)}
+.stat-label{font-size:.73rem;color:var(--muted);margin-top:2px;letter-spacing:.02em}
+
+/* PHOTO */
+.hero-right{flex:0 0 auto}
+.avatar-wrap{position:relative;width:270px;height:270px}
+.avatar-photo{width:270px;height:270px;border-radius:50%;object-fit:cover;object-position:center top;display:block;position:relative;z-index:1;border:3px solid var(--bg)}
+.avatar-glow{position:absolute;inset:-3px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--purple),var(--blue));z-index:0;padding:3px}
+.avatar-glow-inner{width:100%;height:100%;border-radius:50%;background:var(--bg)}
+.avatar-wrap img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);border-radius:50%;object-fit:cover;object-position:center top;z-index:2}
+
+section{max-width:1100px;margin:0 auto;padding:5rem 2rem}
+.section-label{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem}
+.section-title{font-size:1.9rem;font-weight:600;letter-spacing:-.02em;margin-bottom:.4rem;color:var(--text)}
+.section-sub{color:var(--muted);font-size:.92rem;max-width:520px;line-height:1.7}
+.divider{max-width:1100px;margin:0 auto;padding:0 2rem}
+.divider hr{border:none;border-top:1px solid var(--border)}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+.about-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem}
+.about-card h3{font-size:.85rem;font-weight:600;color:var(--teal);margin-bottom:.85rem;letter-spacing:.04em;text-transform:uppercase;font-family:var(--mono)}
+.about-card ul{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.about-card li{font-size:.85rem;color:var(--muted);display:flex;align-items:flex-start;gap:.5rem;line-height:1.5}
+.about-card li::before{content:'▸';color:var(--teal);flex-shrink:0;margin-top:1px;font-size:.75rem}
+.about-bio{grid-column:1/-1;font-size:.93rem;color:var(--muted);line-height:1.85;padding:1.4rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)}
+.about-bio p+p{margin-top:.85rem}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin-top:2.5rem}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;transition:border-color .2s,transform .2s}
+.skill-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.skill-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:.8rem;font-size:13px;font-weight:700;font-family:var(--mono)}
+.skill-name{font-size:.88rem;font-weight:600;margin-bottom:.2rem;color:var(--text)}
+.skill-level{font-size:.72rem;color:var(--muted)}
+.skill-bar{height:2px;background:var(--border);border-radius:2px;margin-top:.55rem;overflow:hidden}
+.skill-bar-fill{height:100%;border-radius:2px}
+.ic-react{background:rgba(79,196,247,.1);color:#4ec4f7}
+.ic-next{background:rgba(230,230,230,.08);color:#e0e0e0}
+.ic-rn{background:rgba(79,196,247,.08);color:#4ec4f7}
+.ic-py{background:rgba(255,212,59,.1);color:#ffd43b}
+.ic-dj{background:rgba(9,211,172,.1);color:#09d3ac}
+.ic-sql{background:rgba(74,158,255,.1);color:var(--blue)}
+.ic-ts{background:rgba(49,120,198,.12);color:#3178c6}
+.ic-node{background:rgba(104,184,104,.1);color:#68b868}
+.ic-redux{background:rgba(118,74,188,.12);color:#764abc}
+.ic-mern{background:rgba(15,212,184,.1);color:var(--teal)}
+.ic-wa{background:rgba(37,211,102,.1);color:#25d366}
+.ic-tw{background:rgba(6,182,212,.1);color:#06b6d4}
+
+.exp-list{margin-top:2.5rem;display:flex;flex-direction:column;gap:0}
+.exp-item{display:grid;grid-template-columns:170px 1fr;gap:0 2rem;position:relative;padding:1.75rem 0}
+.exp-item+.exp-item{border-top:1px solid var(--border)}
+.exp-item::before{content:'';position:absolute;left:169px;top:0;bottom:0;width:1px;background:var(--border)}
+.exp-item::after{content:'';position:absolute;left:163px;top:1.95rem;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--teal)}
+.exp-time{font-family:var(--mono);font-size:.73rem;color:var(--muted);padding-top:.2rem;text-align:right;line-height:1.6}
+.exp-body{padding-left:1.5rem}
+.exp-role{font-size:.97rem;font-weight:600;margin-bottom:.15rem;color:var(--text)}
+.exp-company{font-size:.83rem;color:var(--teal);margin-bottom:.6rem;font-weight:500}
+.exp-desc{font-size:.84rem;color:var(--muted);line-height:1.7}
+.exp-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.tag{font-family:var(--mono);font-size:.68rem;padding:3px 8px;border-radius:4px;background:rgba(15,212,184,.07);color:var(--teal-dim);border:1px solid rgba(15,212,184,.14)}
+
+.naviraa-wrap{margin-top:2.5rem;background:var(--card);border:1px solid var(--border2);border-radius:14px;overflow:hidden}
+.naviraa-header{background:linear-gradient(135deg,#0d1f3a,#091626);padding:2rem 2rem 1.5rem;border-bottom:1px solid var(--border)}
+.naviraa-logo{font-family:var(--mono);font-size:1.5rem;font-weight:700;color:var(--teal);margin-bottom:.35rem;letter-spacing:-.02em}
+.naviraa-tagline{font-size:.85rem;color:var(--muted)}
+.naviraa-body{padding:1.75rem 2rem}
+.naviraa-bio{font-size:.9rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem}
+.naviraa-services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem}
+.ns-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:1rem}
+.ns-icon{font-size:1.1rem;margin-bottom:.4rem}
+.ns-title{font-size:.85rem;font-weight:600;color:var(--text);margin-bottom:.25rem}
+.ns-desc{font-size:.77rem;color:var(--muted);line-height:1.55}
+.naviraa-footer{padding:1rem 2rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.naviraa-url{font-family:var(--mono);font-size:.82rem;color:var(--teal)}
+.naviraa-badge{font-size:.72rem;padding:4px 12px;background:rgba(15,212,184,.1);color:var(--teal);border:1px solid rgba(15,212,184,.2);border-radius:20px;font-family:var(--mono)}
+
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;margin-top:2.5rem}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;display:flex;flex-direction:column;transition:border-color .2s,transform .2s;position:relative;overflow:hidden}
+.proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.proj-card.c1::before{background:linear-gradient(90deg,var(--teal),var(--blue))}
+.proj-card.c2::before{background:linear-gradient(90deg,var(--purple),var(--teal))}
+.proj-card.c3::before{background:linear-gradient(90deg,var(--gold),var(--green))}
+.proj-card.c4::before{background:linear-gradient(90deg,var(--blue),var(--purple))}
+.proj-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.proj-num{font-family:var(--mono);font-size:.68rem;color:var(--muted);margin-bottom:.85rem;letter-spacing:.06em}
+.proj-title{font-size:1rem;font-weight:600;margin-bottom:.45rem;color:var(--text)}
+.proj-desc{font-size:.83rem;color:var(--muted);line-height:1.7;flex:1;margin-bottom:1rem}
+.proj-stack{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto}
+.proj-tag{font-family:var(--mono);font-size:.68rem;padding:3px 8px;border-radius:4px;background:var(--bg3);color:var(--muted);border:1px solid var(--border)}
+
+.contact-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:3rem;text-align:center;margin-top:2.5rem;position:relative;overflow:hidden}
+.contact-wrap::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% -10%,rgba(15,212,184,.07) 0%,transparent 65%);pointer-events:none}
+.contact-title{font-size:1.7rem;font-weight:600;margin-bottom:.4rem;color:var(--text)}
+.contact-sub{color:var(--muted);font-size:.92rem;margin-bottom:2rem;line-height:1.65}
+.contact-links{display:flex;justify-content:center;gap:.85rem;flex-wrap:wrap}
+.clink{display:flex;align-items:center;gap:.45rem;padding:10px 18px;border:1px solid var(--border2);border-radius:var(--radius);font-size:.83rem;font-weight:500;transition:all .2s;color:var(--text)}
+.clink:hover{border-color:var(--teal);color:var(--teal);background:rgba(15,212,184,.05)}
+.clink-icon{font-size:13px;color:var(--teal)}
+
+footer{text-align:center;padding:2rem;font-size:.73rem;color:var(--muted);border-top:1px solid var(--border)}
+footer span{color:var(--teal)}
+
+@media(max-width:720px){
+  .hero{flex-direction:column-reverse;padding:3rem 1.25rem;gap:2.5rem;min-height:auto}
+  .hero-right{display:flex;justify-content:center;width:100%}
+  .avatar-wrap{width:180px;height:180px}
+  .avatar-glow{width:180px;height:180px}
+  .about-grid{grid-template-columns:1fr}
+  .about-bio{grid-column:1}
+  .exp-item{grid-template-columns:1fr;padding:1.25rem 0 1.25rem 1.5rem}
+  .exp-item::before{left:0}
+  .exp-item::after{left:-6px;top:1.35rem}
+  .exp-time{text-align:left;margin-bottom:.3rem}
+  .exp-body{padding-left:0}
+  nav .nav-links{display:none}
+  section{padding:3.5rem 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand"><span>~/</span>shyam</div>
+  <div class="nav-links">
+    <a href="#about">about</a>
+    <a href="#skills">skills</a>
+    <a href="#experience">experience</a>
+    <a href="#naviraa">naviraa labs</a>
+    <a href="#projects">projects</a>
+  </div>
+  <a href="#contact" class="nav-cta">hire me</a>
+</nav>
+
+<div class="hero" id="about">
+  <div class="hero-left">
+    <div class="hero-eyebrow">open to freelance & full-time</div>
+    <h1 class="hero-name">Shyam<br><span class="accent">Jaiswal</span></h1>
+    <p class="hero-role">
+      <strong>Frontend & Full-Stack Developer</strong><br>
+      React · Next.js · React Native · Python · Django
+    </p>
+    <p class="hero-bio">5+ years building modern, scalable, and high-performance web and mobile applications. I specialise in clean, responsive UIs and complete end-to-end solutions. Founder of Naviraa Labs.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View projects</button>
+      <button class="btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in touch</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-val">5+</div><div class="stat-label">Years experience</div></div>
+      <div><div class="stat-val">30+</div><div class="stat-label">Projects delivered</div></div>
+      <div><div class="stat-val">$15/hr</div><div class="stat-label">Upwork rate</div></div>
+      <div><div class="stat-val">3</div><div class="stat-label">Companies worked at</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="avatar-wrap">
+      <div class="avatar-glow"></div>
+      <img
+        src="https://media.licdn.com/dms/image/v2/D5603AQHTF1WKSgJJUg/profile-displayphoto-shrink_400_400/B56ZaF2wulGkAg-/0/1746002448336?e=1784160000&v=beta&t=8LVBeHDP1VkiLtvPl6wDI_8GUbGFvtmy43i3Ae-yYIA"
+        alt="Shyam Jaiswal"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+      />
+      <div style="display:none;position:absolute;inset:3px;border-radius:50%;background:linear-gradient(135deg,#1a2235,#0d1a2a);align-items:center;justify-content:center;font-family:var(--mono);font-size:4rem;font-weight:700;color:var(--teal);z-index:2">SJ</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"><hr></div>
+
+<section>
+  <div class="section-label">who I am</div>
+  <h2 class="section-title">About me</h2>
+  <p class="section-sub">A bit more about my background and what I can do for you.</p>
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>Projects I've built</h3>
+      <ul>
+        <li>HRMS & ERP Systems</li>
+        <li>E-commerce Platforms</li>
+        <li>Trading & Financial Dashboards</li>
+        <li>Patient Management Systems</li>
+        <li>CRM & Admin Panels</li>
+        <li>Mobile Applications</li>
+        <li>PDF & Document Management Tools</li>
+      </ul>
+    </div>
+    <div class="about-card">
+      <h3>What I can help with</h3>
+      <ul>
+        <li>React.js & Next.js Development</li>
+        <li>React Native Mobile Apps (Android & iOS)</li>
+        <li>Responsive UI/UX Implementation</li>
+        <li>API Integration (REST & WebSocket)</li>
+        <li>State Management (Redux, Context API)</li>
+        <li>Python Backend Development</li>
+        <li>Dashboard & Admin Panel Development</li>
+        <li>Performance Optimisation & Bug Fixing</li>
+      </ul>
+    </div>
+    <div class="about-bio">
+      <p>I'm a Frontend & Full-Stack Developer with 5+ years of experience building modern, scalable, and high-performance web and mobile applications. I specialise in creating clean, responsive, and user-friendly interfaces that deliver exceptional user experiences.</p>
+      <p>My expertise includes HTML5, CSS3, JavaScript (ES6+), TypeScript, React.js, Next.js, React Native, Redux, Material UI, Tailwind CSS, and REST APIs. I also develop backend services using Python and Django, enabling me to build complete end-to-end solutions.</p>
+      <p>I write clean, maintainable, and scalable code while following industry best practices. My goal is to build products that are not only visually appealing but also fast, secure, and easy to maintain.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<section id="skills">
+  <div class="section-label">what I work with</div>
+  <h2 class="section-title">Tech stack</h2>
+  <p class="section-sub">My go-to tools for building production-ready products — front to back.</p>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-icon ic-react">Re</div><div class="skill-name">React.js</div><div class="skill-level">Frontend · Expert</div><div class="skill-bar"><div class="skill-bar-fill" style="width:96%;background:#4ec4f7"></div></div></div>
+    <div class="skill-card"><div class="skill-icon ic-next">N↗</div><div class="skill-name">Next.js</div><div class="skill-level">SSR & Full-Stack · Expert</div><div class="skill-bar"><div class="skill-bar-fill" style="width:92%;background:#e0e0e0"></div></div></div>
+    <div class="skill-card"><div class="skill-icon ic-rn">RN</div><div class="skill-name">React Native</div><div class="skill-level">Mobile iOS & Android · Advanced</div><div class="skill-bar"><div class="skill-bar-fill" style="width:88%;background:#4ec4f7"></div></div></div>
+    <div class="skill-card"><div class="skill-icon ic-mern">M</div><div class="skill-name">MERN Stack</div><div class="skill-level">MongoDB · Express · React · Node</div><div class="skill-bar"><div class="skill-bar-fill" style="width:85%;background:var(--teal)"></div></div></div>
+    <div class="skill-card"><div class="skill-icon ic-ts">TS</div><div class="skill-name">TypeScript</div><div class="skill-level">Type-safe JS · Advanced</div><div class="skill-bar"><div class="skill-bar-fill" style="width:88%;background:#3178c6"></div></div></div>
+    <div class="skill-card"><div class="skill-icon ic-redux">Rx</div><div class="skill-name">Redux Toolkit</div><div class="skill-level">State Management · Advanced</div><div class="skill-bar"><div class="skill-bar-fill" style="width:86%;background:#764abc"></div></div></div>
+    <div class="skill-card"><div class="skill-icon ic-py">Py</div><div class="skill-name">Python</div><div class="skill-level">Backend & Scripting · Advanced</div><div class="skill-bar"><div class="skill-bar-fill" style="width:82%;background:#ffd43b"></div></div></div>
+    <div class="skill-card"><div class="skill-icon ic-dj">Dj</div><div class="skill-name">Django & DRF</div><div class="skill-level">REST APIs · Advanced</div><div class="skill-bar"><div class="skill-bar-fill" style="width:80%;background:#09d3ac"></div></div></div>
+    <div class="skill-card"><div class="skill-icon ic-node">No</div><div class="skill-name">Node.js</div><div class="skill-level">Backend & APIs · Intermediate</div><div class="skill-bar"><div class="skill-bar-fill" style="width:78%;background:#68b868"></div></div></div>
+    <div class="skill-card"><div class="skill-icon ic-sql">DB</div><div class="skill-name">SQL / PostgreSQL</div><div class="skill-level">Database design · Advanced</div><div class="skill-bar"><div class="skill-bar-fill" style="width:80%;background:var(--blue)"></div></div></div>
+    <div class="skill-card"><div class="skill-icon ic-tw">Tw</div><div class="skill-name">Tailwind CSS</div><div class="skill-level">Styling · Expert</div><div class="skill-bar"><div class="skill-bar-fill" style="width:94%;background:#06b6d4"></div></div></div>
+    <div class="skill-card"><div class="skill-icon ic-wa">WA</div><div class="skill-name">WhatsApp API</div><div class="skill-level">Automation · Intermediate</div><div class="skill-bar"><div class="skill-bar-fill" style="width:72%;background:#25d366"></div></div></div>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<section id="experience">
+  <div class="section-label">where I've worked</div>
+  <h2 class="section-title">Experience</h2>
+  <p class="section-sub">Over 5 years across product companies, agencies, and freelance work.</p>
+  <div class="exp-list">
+    <div class="exp-item">
+      <div class="exp-time">Jul 2024<br>— Present</div>
+      <div class="exp-body">
+        <div class="exp-role">Sr. Software Engineer</div>
+        <div class="exp-company">Consint Solutions Pvt Ltd</div>
+        <div class="exp-desc">Leading frontend architecture and building scalable enterprise software solutions. Working across React.js, Next.js, and Python Django to deliver high-performance products for enterprise clients.</div>
+        <div class="exp-tags"><span class="tag">React.js</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Django</span><span class="tag">PostgreSQL</span></div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-time">Dec 2022<br>— Jun 2024</div>
+      <div class="exp-body">
+        <div class="exp-role">Frontend Developer</div>
+        <div class="exp-company">Meon Technology Pvt Ltd</div>
+        <div class="exp-desc">Built and maintained complex web applications including trading dashboards, CRM panels, and patient management systems. Translated Figma designs into pixel-perfect, responsive React interfaces.</div>
+        <div class="exp-tags"><span class="tag">React.js</span><span class="tag">Redux</span><span class="tag">TypeScript</span><span class="tag">REST APIs</span><span class="tag">Material UI</span></div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-time">Mar 2021<br>— Nov 2022</div>
+      <div class="exp-body">
+        <div class="exp-role">Frontend Developer</div>
+        <div class="exp-company">Servewell Digital Pvt Ltd</div>
+        <div class="exp-desc">Developed responsive web interfaces and reusable component libraries. Focused on performance optimisation, cross-browser compatibility, and delivering high-quality UI implementations on schedule.</div>
+        <div class="exp-tags"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">CSS3</span><span class="tag">REST APIs</span><span class="tag">Tailwind</span></div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-time">2022<br>— Present</div>
+      <div class="exp-body">
+        <div class="exp-role">Freelance Full-Stack Developer</div>
+        <div class="exp-company">Upwork · Remote</div>
+        <div class="exp-desc">Cross-platform mobile applications for Android and iOS using React Native. Experienced in API integration, authentication, push notifications, and state management. Also delivering React.js and Next.js web projects for global clients.</div>
+        <div class="exp-tags"><span class="tag">React Native</span><span class="tag">React.js</span><span class="tag">Next.js</span><span class="tag">Node.js</span><span class="tag">Firebase</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<section id="naviraa">
+  <div class="section-label">my agency</div>
+  <h2 class="section-title">Naviraa Labs</h2>
+  <p class="section-sub">An AI-first software agency I founded — building automation, ERP, and web products for Indian businesses.</p>
+  <div class="naviraa-wrap">
+    <div class="naviraa-header">
+      <div class="naviraa-logo">Naviraa Labs</div>
+      <div class="naviraa-tagline">AI, WhatsApp Automation & ERP for Logistics, Gyms & Salons</div>
+    </div>
+    <div class="naviraa-body">
+      <div class="naviraa-bio">Naviraa Labs is an AI-first software agency I founded and run. We specialise in building WhatsApp automation systems, ERP platforms, and full-stack web & mobile products tailored to Indian businesses — from gym management to logistics CRMs. Every product is built in-house, delivered on time, and backed by post-launch support.</div>
+      <div class="naviraa-services">
+        <div class="ns-card"><div class="ns-icon">🤖</div><div class="ns-title">AI & WhatsApp Automation</div><div class="ns-desc">Automated order updates, abandoned cart reminders, AI chatbots, and broadcast campaigns via WhatsApp Business API.</div></div>
+        <div class="ns-card"><div class="ns-icon">🏋️</div><div class="ns-title">ERP for Gyms & Salons</div><div class="ns-desc">Custom management systems for memberships, attendance, billing, staff, and analytics — built for SMEs.</div></div>
+        <div class="ns-card"><div class="ns-icon">🚚</div><div class="ns-title">Logistics Solutions</div><div class="ns-desc">Driver dispatch, route management, shipment tracking, and customer notification systems.</div></div>
+        <div class="ns-card"><div class="ns-icon">🛒</div><div class="ns-title">E-commerce Development</div><div class="ns-desc">Full-stack online stores with Razorpay, GST invoicing, inventory management, and mobile apps.</div></div>
+      </div>
+    </div>
+    <div class="naviraa-footer">
+      <a href="https://naviraalabs.xyz" target="_blank" class="naviraa-url">naviraalabs.xyz ↗</a>
+      <div class="naviraa-badge">Founder & Lead Developer</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<section id="projects">
+  <div class="section-label">what I've built</div>
+  <h2 class="section-title">Projects</h2>
+  <p class="section-sub">A selection of real products across web, mobile, and automation.</p>
+  <div class="projects-grid">
+    <div class="proj-card c1">
+      <div class="proj-num">01 · E-COMMERCE</div>
+      <div class="proj-title">Multi-vendor E-commerce Platform</div>
+      <div class="proj-desc">Full-stack online store with Razorpay integration, inventory management, coupon system, GST invoicing, and a feature-rich admin panel. Built for a D2C brand.</div>
+      <div class="proj-stack"><span class="proj-tag">Next.js</span><span class="proj-tag">Django</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">Razorpay</span></div>
+    </div>
+    <div class="proj-card c2">
+      <div class="proj-num">02 · MOBILE APP</div>
+      <div class="proj-title">Gym Management Mobile App</div>
+      <div class="proj-desc">React Native app for gym owners — membership tracking, attendance, WhatsApp payment reminders, revenue analytics, and staff management. iOS & Android.</div>
+      <div class="proj-stack"><span class="proj-tag">React Native</span><span class="proj-tag">Django</span><span class="proj-tag">WhatsApp API</span><span class="proj-tag">Redux</span></div>
+    </div>
+    <div class="proj-card c3">
+      <div class="proj-num">03 · AUTOMATION</div>
+      <div class="proj-title">WhatsApp CRM for Logistics</div>
+      <div class="proj-desc">Automated order tracking, driver dispatch notifications, and delivery updates via WhatsApp Business API. Eliminated manual follow-ups for a logistics SME.</div>
+      <div class="proj-stack"><span class="proj-tag">Python</span><span class="proj-tag">WhatsApp API</span><span class="proj-tag">React</span><span class="proj-tag">PostgreSQL</span></div>
+    </div>
+    <div class="proj-card c4">
+      <div class="proj-num">04 · DASHBOARD</div>
+      <div class="proj-title">Trading & Financial Dashboard</div>
+      <div class="proj-desc">Real-time trading analytics platform with WebSocket data feeds, interactive charts, portfolio tracking, and role-based access control for financial teams.</div>
+      <div class="proj-stack"><span class="proj-tag">React.js</span><span class="proj-tag">Redux</span><span class="proj-tag">WebSocket</span><span class="proj-tag">TypeScript</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<section id="contact">
+  <div class="section-label">let's work together</div>
+  <h2 class="section-title">Get in touch</h2>
+  <div class="contact-wrap">
+    <div class="contact-title">Open to new projects</div>
+    <div class="contact-sub">Whether you need a web app, mobile app, WhatsApp automation, or a full product from scratch — let's talk about what you're building.</div>
+    <div class="contact-links">
+      <a class="clink" href="mailto:shyamjaiswal932@gmail.com"><span class="clink-icon">✉</span> shyamjaiswal932@gmail.com</a>
+      <a class="clink" href="https://www.upwork.com/freelancers/~012527a782c4ffa260" target="_blank"><span class="clink-icon">↗</span> Upwork profile</a>
+      <a class="clink" href="https://naviraalabs.xyz" target="_blank"><span class="clink-icon">↗</span> naviraalabs.xyz</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  designed & built by <span>Shyam Jaiswal</span> · Gopalganj, India · 2025
+</footer>
+
+</body>
+</html>
